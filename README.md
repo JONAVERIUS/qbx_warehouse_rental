@@ -84,44 +84,8 @@ Tambahkan preview video YouTube di dokumentasi atau halaman web Anda menggunakan
 
 - Video: https://youtu.be/vOsEqNv6PyQ
 
-Contoh HTML (tempel di tempat yang Anda inginkan):
-
-```html
-<!-- YouTube preview container: ganti data-id dengan ID video (contoh: vOsEqNv6PyQ) -->
-<div class="yt-preview" data-id="vOsEqNv6PyQ">
-  <img class="yt-thumb" src="https://i.ytimg.com/vi/vOsEqNv6PyQ/hqdefault.jpg" alt="Video Preview" />
-  <div class="yt-play-overlay">▶</div>
-</div>
-```
-
-CSS minimal (letakkan di stylesheet Anda):
-
-```css
-.yt-preview { position: relative; max-width: 560px; cursor: pointer; display:inline-block; }
-.yt-preview .yt-thumb { display:block; width:100%; height:auto; }
-.yt-preview .yt-play-overlay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:48px; color:rgba(255,255,255,0.9); text-shadow:0 2px 6px rgba(0,0,0,0.6); }
-```
-
-JavaScript ringan (letakkan sebelum penutup </body> atau di file JS Anda):
-
-```javascript
-document.addEventListener('click', function (e) {
-  const preview = e.target.closest('.yt-preview');
-  if (!preview) return;
-  const id = preview.dataset.id;
-  const iframe = document.createElement('iframe');
-  iframe.width = '100%';
-  iframe.height = '315';
-  iframe.frameBorder = '0';
-  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  iframe.allowFullscreen = true;
-  iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
-  // ganti konten preview dengan iframe
-  preview.innerHTML = '';
-  preview.appendChild(iframe);
-});
-```
 
 Catatan singkat:
 - Ganti `data-id` dengan ID video YouTube (untuk `https://youtu.be/vOsEqNv6PyQ`, ID = `vOsEqNv6PyQ`).
 - Snippet ini aman untuk dokumentasi statis dan dapat di-embed ke halaman resource Anda.
+
