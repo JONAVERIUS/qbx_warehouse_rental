@@ -85,7 +85,3 @@ Tambahkan preview video YouTube di dokumentasi atau halaman web Anda menggunakan
 - Video: https://youtu.be/vOsEqNv6PyQ
 
 
-Catatan singkat:
-- Ganti `data-id` dengan ID video YouTube (untuk `https://youtu.be/vOsEqNv6PyQ`, ID = `vOsEqNv6PyQ`).
-- Snippet ini aman untuk dokumentasi statis dan dapat di-embed ke halaman resource Anda.
-
